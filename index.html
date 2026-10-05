@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e9">
+    <meta
+      name="description"
+      content="Un simulateur minimaliste pour lancer trois dés et afficher le résultat en art ASCII."
+    >
+    <title>Trois dés — Simulateur</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Trois dés, accueil">
+          <span class="wordmark-mark" aria-hidden="true">3</span>
+          <span>trois dés</span>
+        </a>
+        <span class="topbar-note">un petit jeu de hasard</span>
+      </header>
+
+      <section class="game-card" aria-labelledby="game-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Prêt à jouer</p>
+          <h1 id="game-title">On lance&nbsp;?</h1>
+          <p class="intro-copy">Trois dés, un lancer. À vous de voir ce que le hasard vous réserve.</p>
+        </div>
+
+        <div class="dice-stage" aria-label="Résultat des trois dés">
+          <article class="die-card" aria-label="Dé 1">
+            <span class="die-number">01</span>
+            <pre class="die-face" id="die-1" aria-hidden="true">+-----+
+|     |
+|     |
+|     |
++-----+</pre>
+          </article>
+          <article class="die-card" aria-label="Dé 2">
+            <span class="die-number">02</span>
+            <pre class="die-face" id="die-2" aria-hidden="true">+-----+
+|     |
+|     |
+|     |
++-----+</pre>
+          </article>
+          <article class="die-card" aria-label="Dé 3">
+            <span class="die-number">03</span>
+            <pre class="die-face" id="die-3" aria-hidden="true">+-----+
+|     |
+|     |
+|     |
++-----+</pre>
+          </article>
+        </div>
+
+        <div class="result-row" aria-live="polite" aria-atomic="true">
+          <span class="result-label" id="result-label">Votre total</span>
+          <span class="result-value" id="result-value">—</span>
+        </div>
+
+        <button class="roll-button" id="roll-button" type="button">
+          <span id="button-label">Lancer les dés</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="hint" id="hint">Cliquez pour lancer les trois dés.</p>
+      </section>
+
+      <footer class="footer">
+        <span>Trois dés. Un peu de hasard.</span>
+        <span>Un lancer donne toujours un nouveau résultat.</span>
+      </footer>
+    </main>
+  </body>
+</html>
