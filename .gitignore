@@ -1,0 +1,34 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Node / build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# GitHub / local metadata
+.github/secret*

@@ -19,7 +19,13 @@ const hint = document.querySelector("#hint");
 const animationDuration = 650;
 
 function rollDie() {
-  return Math.floor(Math.random() * 6) + 1;
+  const value = Math.floor(Math.random() * 6) + 1;
+
+  if (!Number.isInteger(value) || value < 1 || value > 6) {
+    throw new Error("Unexpected die outcome");
+  }
+
+  return value;
 }
 
 function roll() {
@@ -27,7 +33,22 @@ function roll() {
     return;
   }
 
-  const result = dice.map(rollDie);
+  let result;
+
+  try {
+    result = dice.map(rollDie);
+  } catch (error) {
+    console.error("Failed to roll dice:", error);
+    hint.textContent = "Une erreur est survenue lors du lancer.";
+    return;
+  }
+
+  if (!result.every((value) => Number.isInteger(value) && value >= 1 && value <= 6)) {
+    console.error("Invalid dice result detected");
+    hint.textContent = "Résultat invalide détecté.";
+    return;
+  }
+
   button.disabled = true;
   buttonLabel.textContent = "Les dés roulent…";
   resultLabel.textContent = "Votre total";
